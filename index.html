@@ -237,6 +237,16 @@
     // files downloaded) by the time the photo comes back.
     window.mctWarmUpOcr = function () { mctPaddleReady().catch(function () {}); };
 
+    // On Wi-Fi, quietly fetch the photo reader a few seconds after the app
+    // opens, so the first photo is quick. Never on mobile data / Data Saver
+    // (the reader is ~37 MB the first time; it is cached afterwards).
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var c = navigator.connection;
+        if (c && !c.saveData && (c.type === 'wifi' || c.type === 'ethernet')) window.mctWarmUpOcr();
+      }, 5000);
+    });
+
     // Photos are read at most 1600 px on the long side. Measured on a phone
     // (12-megapixel photo): full size 21.9 s, 2000 px 5.9 s, 1600 px 4.2 s —
     // all with the same name and coordinates.
