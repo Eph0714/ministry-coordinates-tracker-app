@@ -118934,11 +118934,11 @@ $S:27}
 A.wH.prototype={}
 A.a0u.prototype={}
 A.aDC.prototype={
-rQ(a){var s="1.0.11"
+rQ(a){var s="1.0.12"
 return this.aEg(0)},
 aEg(a){var s=0,r=A.x(t.Bj),q,p=2,o=[],n=this,m,l,k,j
 var $async$rQ=A.t(function(b,c){if(b===1){o.push(c)
-s=p}while(true)switch(s){case 0:k="1.0.11"
+s=p}while(true)switch(s){case 0:k="1.0.12"
 n.d=!1
 p=4
 s=7
@@ -122155,7 +122155,7 @@ o=A.b([new A.aR(B.NH,q,n),p,B.eQ,A.aC2(n,!0,m.gabv(),B.QS,B.arz,B.asA,o)],h)
 p=J.bg(l.b)
 q=J.bg(l.b)===1?"":"s"
 q=A.b([A.eY(!1,n,n,n,!0,n,n,!0,n,n,B.up,n,n,new A.aAd(a,l),!1,n,n,n,A.aB(""+p+" record"+q+" \xb7 CSV or JSON",n,n,n,n,n,n),n,B.at9,n,n,n,n),B.eQ,A.eY(!1,n,n,n,!0,n,n,!0,n,n,B.ui,n,n,new A.aAe(a),!1,n,n,n,B.arR,n,B.arW,n,n,n,n),B.eQ,A.eY(!1,n,n,n,J.hq(l.b),n,n,!0,n,n,B.Rc,n,n,new A.aAf(this,a,l),!1,n,n,n,B.asi,n,B.arK,n,n,n,n)],h)
-return A.p4(j,n,A.A4(A.b([new A.a6H(i,n),B.eq,B.awx,new A.pt(g,n),B.eq,B.awu,new A.pt(f,n),B.eq,B.awv,new A.pt(s,n),B.eq,B.aww,new A.pt(o,n),B.eq,B.awy,new A.pt(q,n),B.eq,B.awt,new A.pt(A.b([A.eY(!1,n,n,n,!0,n,n,!0,n,n,B.QI,n,n,n,!1,n,n,n,A.aB("Version 1.0.11 \xb7 OpenFreeMap / Esri maps",n,n,n,n,n,n),n,B.ase,n,n,n,n),B.axA,B.SA,B.Sz],h),n)],h),B.NL,n,B.a8,!1),n,n)},
+return A.p4(j,n,A.A4(A.b([new A.a6H(i,n),B.eq,B.awx,new A.pt(g,n),B.eq,B.awu,new A.pt(f,n),B.eq,B.awv,new A.pt(s,n),B.eq,B.aww,new A.pt(o,n),B.eq,B.awy,new A.pt(q,n),B.eq,B.awt,new A.pt(A.b([A.eY(!1,n,n,n,!0,n,n,!0,n,n,B.QI,n,n,n,!1,n,n,n,A.aB("Version 1.0.12 \xb7 OpenFreeMap / Esri maps",n,n,n,n,n,n),n,B.ase,n,n,n,n),B.axA,B.SA,B.Sz],h),n)],h),B.NL,n,B.a8,!1),n,n)},
 yS(a){return this.azU(a)},
 azU(a){var s=0,r=A.x(t.H),q=1,p=[],o,n,m,l,k,j,i
 var $async$yS=A.t(function(b,c){if(b===1){p.push(c)
@@ -122258,8 +122258,8 @@ $S:0}
 A.aao.prototype={
 K(a){var s=null,r=A.bq(a,!0,t.Wm),q=r.b,p=q!=null,o=A.eb(B.nv,p?B.aV:B.aL,s,s),n=A.aB(p?"Update available \u2014 version "+q.a:"Check for updates",s,s,s,s,s,s),m=r.c
 if(m)p="Checking\u2026"
-else if(p)p="Tap to update (you have 1.0.11)"
-else p=r.d==null?"You have version 1.0.11":"You have the latest version (1.0.11)"
+else if(p)p="Tap to update (you have 1.0.12)"
+else p=r.d==null?"You have version 1.0.12":"You have the latest version (1.0.12)"
 p=A.aB(p,s,s,s,s,s,s)
 m=m?B.i_:s
 return A.eY(!1,s,s,s,!0,s,s,!0,s,B.av7,o,s,s,new A.aSP(q,a,r),!1,s,s,s,p,s,n,s,s,m,s)}}
@@ -122281,7 +122281,7 @@ case 4:s=7
 return A.l(A.acq(n,o),$async$$0)
 case 7:s=5
 break
-case 6:A.dx(n,m.d==null?"Could not check \u2014 are you online?":"You have the latest version (1.0.11)",B.cU,B.ue)
+case 6:A.dx(n,m.d==null?"Could not check \u2014 are you online?":"You have the latest version (1.0.12)",B.cU,B.ue)
 case 5:case 1:return A.v(q,r)}})
 return A.w($async$$0,r)},
 $S:3}
@@ -122295,7 +122295,7 @@ A.pt.prototype={
 K(a){var s=null
 return A.u6(A.bY(this.c,B.B,B.m,B.q),s,s,s,s)}}
 A.aWd.prototype={
-$1(a){var s=null,r=this.a,q=t.p,p=A.b([A.aB("Version "+r.a+" is ready. You have 1.0.11.",s,s,s,B.py,B.bZ,s)],q),o=r.b
+$1(a){var s=null,r=this.a,q=t.p,p=A.b([A.aB("Version "+r.a+" is ready. You have 1.0.12.",s,s,s,B.py,B.bZ,s)],q),o=r.b
 if(o.length!==0)B.c.N(p,A.b([B.bW,B.arB,B.bl,A.aB(A.cS(o,"\r",""),s,s,s,B.Gt,s,s)],q))
 p.push(B.bW)
 p.push(A.aB("The app will reload with the new version. Your saved records are kept.",s,s,s,B.eu,s,s))
@@ -132786,7 +132786,7 @@ B.Yq=s([B.ny,B.bk,B.Oi],t.p)
 B.ajr=new A.lz(B.av,B.m,B.q,B.B,null,B.bv,null,0,B.Yq,null)
 B.c4=new A.bF(null,6,null,null)
 B.pv=new A.A(!0,B.aL,null,null,null,null,12,B.du,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.asB=new A.aG("Created by EMF I.T. Solutions Inc. \xb7 v1.0.11",null,B.pv,null,null,null,null,null,null)
+B.asB=new A.aG("Created by EMF I.T. Solutions Inc. \xb7 v1.0.12",null,B.pv,null,null,null,null,null,null)
 B.Uu=s([B.ajr,B.c4,B.asB],t.p)
 B.LS=new A.Fz(B.a8,B.m,B.q,B.az,null,B.bv,null,0,B.Uu,null)
 B.ahd=new A.aR(B.NZ,B.LS,null)
@@ -134909,7 +134909,7 @@ s($,"bBi","bdO",()=>A.b([A.aX("!3d(-?\\d{1,3}\\.\\d+)!4d(-?\\d{1,3}\\.\\d+)",!0,
 s($,"bvr","baf",()=>A.aX("(-?\\d{1,3})\\s*[\xb0\xba\u02dao*\xae]?\\s*(\\d{1,2})\\s*['\u2019\u2032\xb4]\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*(?:[\"\u201d\u2033]|''|\u2019\u2019|\u2032\u2032)\\s*\\s*([NSEWnsew](?![A-Za-z]))?\\s*[,;/]?\\s*(-?\\d{1,3})\\s*[\xb0\xba\u02dao*\xae]?\\s*(\\d{1,2})\\s*['\u2019\u2032\xb4]\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*(?:[\"\u201d\u2033]|''|\u2019\u2019|\u2032\u2032)\\s*\\s*([NSEWnsew](?![A-Za-z]))?",!0,!1))
 s($,"bvp","bad",()=>A.aX("(-?\\d{1,3})\\s*[\xb0\xba\u02dao*\xae]?\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*['\u2019\u2032\xb4]\\s*\\s*([NSEWnsew](?![A-Za-z]))?\\s*[,;/]?\\s*(-?\\d{1,3})\\s*[\xb0\xba\u02dao*\xae]?\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*['\u2019\u2032\xb4]\\s*\\s*([NSEWnsew](?![A-Za-z]))?",!0,!1))
 s($,"bvq","bae",()=>A.aX("(?:([NSns])\\s*)?(-?\\d{1,3}[.,]\\d{3,})\\s*[\xb0\xba\u02dao*\xae]?\\s*\\s*([NSEWnsew](?![A-Za-z]))?\\s*[,;/]?\\s*(?:([EWew])\\s*)?(-?\\d{1,3}[.,]\\d{3,})\\s*[\xb0\xba\u02dao*\xae]?\\s*([NSEWnsew](?![A-Za-z]))?",!0,!1))
-s($,"bvs","bag",()=>A.aX("\\blat(?:itude)?\\.?\\s*[:=]?\\s*(-?\\d{1,3}[.,]\\d{3,})\\s*[\xb0\xba\u02da*\xae]?\\s*([NS](?![A-Za-z]))?[\\s,;/|]*\\b(?:long(?:itude)?|lng|lon)\\.?\\s*[:=]?\\s*(-?\\d{1,3}[.,]\\d{3,})\\s*[\xb0\xba\u02da*\xae]?\\s*([EW](?![A-Za-z]))?",!1,!1))
+s($,"bvs","bag",()=>A.aX('\\blat(?:itude)?\\.?\\s*[:=]?\\s*(-?\\d{1,3}[.,]\\d{3,})\\s*[\xb0\xba\u02da*\xae"\u201d\u2033]?\\s*([NS](?![A-Za-z]))?[\\s,;/|]*\\b(?:long(?:itude)?|lng|lon)\\.?\\s*[:=]?\\s*(-?\\d{1,3}[.,]\\d{3,})\\s*[\xb0\xba\u02da*\xae"\u201d\u2033]?\\s*([EW](?![A-Za-z]))?',!1,!1))
 s($,"bxp","b0t",()=>A.aX("(?:^|\\s)(?:full\\s*)?(?:householder(?:\\s*name)?|house\\s*holder(?:\\s*name)?|pangalan|n[a@4]\\s?(?:m|rn|nn|n)\\s?e)\\s*([:;\\-\u2013.=]?)\\s*(.*)$",!1,!1))
 s($,"bxs","bbp",()=>A.aX("\\s+(?:[A-Za-z]{2,15}\\s*[:;]|lat\\b|long\\b|lng\\b|latitude\\b|longitude\\b|brgy\\b|barangay\\b|purok\\b|address\\b|contact\\b|cp\\s*no|tel\\b|age\\b|date\\b|\\d{2,})",!1,!1))
 s($,"bxr","bbo",()=>A.aX("\\p{L}",!0,!0))

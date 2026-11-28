@@ -212,9 +212,21 @@
       if (!mctPaddleLoading) {
         mctPaddleLoading = (async function () {
           var base = new URL('ocr/', document.baseURI).href;
-          var mod = await import(base + 'paddle-ocr.mjs');
-          mctPaddle = await mod.createOcr(base);
-          return mctPaddle;
+          // Mobile connections sometimes drop a large download: retry before
+          // giving up (the slow fallback reader is a last resort).
+          var lastErr;
+          for (var attempt = 0; attempt < 3; attempt++) {
+            try {
+              var url = base + 'paddle-ocr.mjs' + (attempt ? '?retry=' + Date.now() : '');
+              var mod = await import(url);
+              mctPaddle = await mod.createOcr(base);
+              return mctPaddle;
+            } catch (e) {
+              lastErr = e;
+              await new Promise(function (r) { setTimeout(r, 1000 + attempt * 2000); });
+            }
+          }
+          throw lastErr;
         })();
         mctPaddleLoading.catch(function () { mctPaddleLoading = null; });
       }
@@ -225,9 +237,10 @@
     // files downloaded) by the time the photo comes back.
     window.mctWarmUpOcr = function () { mctPaddleReady().catch(function () {}); };
 
-    // Photos are read at most 2000 px on the long side: the same accuracy as
-    // the full 12-megapixel photo, about 4x faster (measured).
-    var MCT_MAX_SIDE = 2000;
+    // Photos are read at most 1600 px on the long side. Measured on a phone
+    // (12-megapixel photo): full size 21.9 s, 2000 px 5.9 s, 1600 px 4.2 s —
+    // all with the same name and coordinates.
+    var MCT_MAX_SIDE = 1600;
     async function mctImageInput(src) {
       var img = await mctLoadImage(src);
       var s = Math.min(1, MCT_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
@@ -295,10 +308,17 @@
       });
       var img = await mctLoadImage(imageDataUrl);
       var out = { text: true, blocks: true };
-      var dark = mctBinarize(img, 2400, false);   // dark text on light (signs, forms)
+      // Kept quick: 1600 px, and the second (inverted) pass only when the
+      // first was fast — on a phone two full passes took minutes.
+      var t0 = Date.now();
+      var dark = mctBinarize(img, 1600, false);   // dark text on light (signs, forms)
       var ra = await mctTesseract.recognize(dark.canvas, {}, out);
-      var light = mctBinarize(img, 2400, true);   // light text on dark (GPS stamps)
-      var rb = await mctTesseract.recognize(light.canvas, {}, out);
+      var rb = { data: {} };
+      var light = dark;
+      if (Date.now() - t0 < 12000) {
+        light = mctBinarize(img, 1600, true);     // light text on dark (GPS stamps)
+        rb = await mctTesseract.recognize(light.canvas, {}, out);
+      }
       var words = mctMerge(
         mctCollectWords(ra.data || {}, dark.scale, 55),
         mctCollectWords(rb.data || {}, light.scale, 55));
