@@ -233,9 +233,55 @@
       return mctPaddleLoading;
     }
 
+    // --- Background worker (preferred) -------------------------------------
+    // Reading a photo takes seconds of heavy computing. In a worker it runs
+    // on its own thread, so the app — and its loading spinner — keep moving.
+    var mctWorker = null, mctWorkerBroken = false, mctWorkerSeq = 0, mctWorkerJobs = {};
+    function mctGetWorker() {
+      if (mctWorkerBroken) return null;
+      if (!mctWorker) {
+        try {
+          mctWorker = new Worker(new URL('ocr/ocr-worker.mjs', document.baseURI).href, { type: 'module' });
+          mctWorker.onmessage = function (e) {
+            var job = mctWorkerJobs[e.data && e.data.id];
+            if (!job) return;
+            delete mctWorkerJobs[e.data.id];
+            if (e.data.ok) job.resolve(e.data); else job.reject(new Error(e.data.error));
+          };
+          mctWorker.onerror = function (e) {
+            // The worker itself could not start (very old browser): use the page.
+            console.warn('Photo reader worker failed, reading on the page:', e && e.message);
+            mctWorkerBroken = true;
+            Object.keys(mctWorkerJobs).forEach(function (k) { mctWorkerJobs[k].reject(new Error('worker failed')); });
+            mctWorkerJobs = {};
+            try { mctWorker.terminate(); } catch (x) {}
+            mctWorker = null;
+          };
+        } catch (e) {
+          mctWorkerBroken = true;
+          return null;
+        }
+      }
+      return mctWorker;
+    }
+    function mctWorkerCall(msg) {
+      var w = mctGetWorker();
+      if (!w) return Promise.reject(new Error('no worker'));
+      return new Promise(function (resolve, reject) {
+        var id = ++mctWorkerSeq;
+        mctWorkerJobs[id] = { resolve: resolve, reject: reject };
+        msg.id = id;
+        w.postMessage(msg);
+      });
+    }
+
     // Called when the camera / gallery opens, so the reader is ready (and its
     // files downloaded) by the time the photo comes back.
-    window.mctWarmUpOcr = function () { mctPaddleReady().catch(function () {}); };
+    window.mctWarmUpOcr = function () {
+      mctWorkerCall({ type: 'warm' }).catch(function () {
+        if (mctWorkerBroken) mctPaddleReady().catch(function () {});
+      });
+    };
 
     // On Wi-Fi, quietly fetch the photo reader a few seconds after the app
     // opens, so the first photo is quick. Never on mobile data / Data Saver
@@ -263,8 +309,16 @@
     }
 
     async function mctPaddleRead(imageSrc) {
-      var ocr = await mctPaddleReady();
-      var res = await ocr.detect(await mctImageInput(imageSrc));
+      var res;
+      try {
+        // Normal path: open, resize and read the photo in the background worker.
+        res = await mctWorkerCall({ type: 'read', src: imageSrc, maxSide: MCT_MAX_SIDE });
+      } catch (e) {
+        if (!mctWorkerBroken) throw e; // a real reading error: let the fallback handle it
+        // Old browser without module workers: read on the page.
+        var ocr = await mctPaddleReady();
+        res = await ocr.detect(await mctImageInput(imageSrc));
+      }
       var words = [];
       (res.texts || []).forEach(function (l) {
         // Library output: { text, mean (0–1 confidence), box: 4 corner points }.
