@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by `flutter build web --base-href /ministry-coordinates-tracker-app/`. -->
+  <base href="/ministry-coordinates-tracker-app/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!-- No viewport-fit=cover: iOS keeps the app clear of the notch and home bar. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Capture, save and revisit householder locations. Records stay on your device.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <!-- iPhone / iPad: installable from Safari → Share → Add to Home Screen -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Coordinates">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Ministry Coordinates Tracker</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; background: #FFFFFF; }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; font-family: -apple-system, system-ui, sans-serif; color: #1C1424; }
+    #splash img { width: 112px; height: 112px; border-radius: 28px; }
+    #splash p { margin: 16px 0 0; font-weight: 700; font-size: 18px; }
+    #splash small { margin-top: 6px; color: #8A8098; }
+    /* In the browser, MapLibre's own controls draw ABOVE the app's buttons.
+       Keep the (required) map attribution as a small (i) in the top-right
+       corner, clear of the bottom panel, search bar and map buttons. */
+    .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right {
+      top: 6px !important; bottom: auto !important; left: auto !important; right: 6px !important;
+    }
+    .maplibregl-ctrl-attrib.maplibregl-compact { margin: 0 !important; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="icons/Icon-192.png" alt="">
+    <p>Ministry Coordinates Tracker</p>
+    <small>Loading…</small>
+  </div>
+
+  <script>
+    // Remove the splash once Flutter has drawn its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (s) s.remove();
+    });
+
+    // Records live in this browser's storage on this device. Ask the browser
+    // to keep them (not clear them to save space). Installed home-screen apps
+    // on iPhone are already exempt from Safari's 7-day clean-up.
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(function () {});
+    }
+
+    // Map attribution starts collapsed as a small (i) (tap it to read it).
+    new MutationObserver(function () {
+      document.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show:not([data-mct])').forEach(function (el) {
+        el.setAttribute('data-mct', '1');
+        el.classList.remove('maplibregl-compact-show');
+        el.removeAttribute('open');
+      });
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
+    // Browsers cannot open the phone's settings: show the steps instead.
+    window.mctShowLocationHelp = function () {
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      alert(ios
+        ? 'To allow location:\n\n1. Open iPhone Settings → Privacy & Security → Location Services (turn it on).\n' +
+          '2. Scroll to "Safari Websites" and choose "While Using the App".\n' +
+          '3. Come back to this app and try again.'
+        : 'To allow location, tap the lock / site-settings icon next to the address bar, ' +
+          'allow Location for this site, then try again. Also make sure the phone\'s Location is on.');
+    };
+
+    // Photo text reader (Tesseract.js), loaded the first time a photo is read.
+    // It runs entirely in this browser; the photo is never uploaded. Only the
+    // reader program and its English language data are downloaded (once).
+    var mctTesseract = null;
+    function mctLoadScript(src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src; s.async = true;
+        s.onload = resolve; s.onerror = function () { reject(new Error('Could not load ' + src)); };
+        document.head.appendChild(s);
+      });
+    }
+    window.mctReadPhotoText = async function (imageDataUrl) {
+      if (!window.Tesseract) {
+        await mctLoadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+      }
+      if (!mctTesseract) mctTesseract = await window.Tesseract.createWorker('eng');
+      var result = await mctTesseract.recognize(imageDataUrl);
+      return (result && result.data && result.data.text) || '';
+    };
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
