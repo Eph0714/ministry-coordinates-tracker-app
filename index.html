@@ -107,30 +107,174 @@
         document.head.appendChild(s);
       });
     }
+    // --- Photo clean-up for the text reader --------------------------------
+    // Camera photos (walls, plants, shadows, GPS-stamp boxes) confuse
+    // Tesseract. We binarise with an adaptive threshold (each pixel compared
+    // with its neighbourhood), once for dark-on-light text and once inverted
+    // for light-on-dark text such as GPS Map Camera stamps.
+    function mctLoadImage(src) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { reject(new Error('Could not open the picture')); };
+        img.src = src;
+      });
+    }
+
+    function mctBinarize(img, maxSide, lightText) {
+      var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      // Small pictures are enlarged so letters are big enough to read.
+      if (Math.max(img.naturalWidth, img.naturalHeight) < 1400) scale = 1400 / Math.max(img.naturalWidth, img.naturalHeight);
+      var w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0, w, h);
+      var d = g.getImageData(0, 0, w, h), px = d.data, n = w * h;
+      var gray = new Float32Array(n);
+      for (var i = 0, j = 0; i < n; i++, j += 4) gray[i] = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
+      // Integral image for fast neighbourhood means.
+      var W1 = w + 1, integ = new Float64Array(W1 * (h + 1));
+      for (var y = 0; y < h; y++) {
+        var row = 0;
+        for (var x = 0; x < w; x++) { row += gray[y * w + x]; integ[(y + 1) * W1 + x + 1] = integ[y * W1 + x + 1] + row; }
+      }
+      var r = Math.max(8, Math.round(Math.min(w, h) / 60)); // window ≈ a few letters
+      var C = 12;
+      for (var y2 = 0; y2 < h; y2++) {
+        var y0 = Math.max(0, y2 - r), y1 = Math.min(h - 1, y2 + r);
+        for (var x2 = 0; x2 < w; x2++) {
+          var x0 = Math.max(0, x2 - r), x1 = Math.min(w - 1, x2 + r);
+          var area = (y1 - y0 + 1) * (x1 - x0 + 1);
+          var sum = integ[(y1 + 1) * W1 + x1 + 1] - integ[y0 * W1 + x1 + 1] - integ[(y1 + 1) * W1 + x0] + integ[y0 * W1 + x0];
+          var v = gray[y2 * w + x2], mean = sum / area;
+          var ink = lightText ? v > mean + C : v < mean - C;
+          var k = (y2 * w + x2) * 4, o = ink ? 0 : 255;
+          px[k] = px[k + 1] = px[k + 2] = o; px[k + 3] = 255;
+        }
+      }
+      g.putImageData(d, 0, 0);
+      return { canvas: c, scale: scale };
+    }
+
+    function mctCollectWords(data, scale, minConf) {
+      var out = [];
+      var push = function (w) {
+        if (!w || !w.bbox || !w.text || !w.text.trim()) return;
+        if (typeof w.confidence === 'number' && w.confidence < minConf) return;
+        if (!/[A-Za-z0-9]/.test(w.text)) return;
+        out.push({ t: w.text.trim(), c: w.confidence || 0,
+          x0: w.bbox.x0 / scale, y0: w.bbox.y0 / scale, x1: w.bbox.x1 / scale, y1: w.bbox.y1 / scale });
+      };
+      if (Array.isArray(data.words) && data.words.length) data.words.forEach(push);
+      else (data.blocks || []).forEach(function (b) { (b.paragraphs || []).forEach(function (p) {
+        (p.lines || []).forEach(function (l) { (l.words || []).forEach(push); }); }); });
+      return out;
+    }
+
+    // Words of both passes; where two overlap, keep the more confident one.
+    function mctMerge(a, b) {
+      var all = a.concat(b).sort(function (p, q) { return q.c - p.c; });
+      var kept = [];
+      all.forEach(function (w) {
+        var clash = kept.some(function (k) {
+          var ix = Math.max(0, Math.min(k.x1, w.x1) - Math.max(k.x0, w.x0));
+          var iy = Math.max(0, Math.min(k.y1, w.y1) - Math.max(k.y0, w.y0));
+          var inter = ix * iy, aw = (w.x1 - w.x0) * (w.y1 - w.y0);
+          return aw > 0 && inter / aw > 0.4;
+        });
+        if (!clash) kept.push(w);
+      });
+      return kept;
+    }
+
+    // Rebuilds reading-order text (rows top→bottom, words left→right).
+    function mctTextFromWords(words) {
+      var ws = words.slice().sort(function (p, q) { return (p.y0 + p.y1) / 2 - (q.y0 + q.y1) / 2; });
+      var rows = [];
+      ws.forEach(function (w) {
+        var cy = (w.y0 + w.y1) / 2, h = w.y1 - w.y0;
+        var row = rows.find(function (r) { return Math.abs(r.cy - cy) <= Math.max(h, r.h) * 0.6; });
+        if (row) { row.ws.push(w); row.cy = (row.cy * (row.ws.length - 1) + cy) / row.ws.length; row.h = Math.max(row.h, h); }
+        else rows.push({ cy: cy, h: h, ws: [w] });
+      });
+      rows.sort(function (p, q) { return p.cy - q.cy; });
+      return rows.map(function (r) {
+        return r.ws.sort(function (p, q) { return p.x0 - q.x0; }).map(function (w) { return w.t; }).join(' ');
+      }).join('\n');
+    }
+
+    // --- Main reader: PaddleOCR (PP-OCRv4), made for text in photos --------
+    // Runs entirely in this browser (WebAssembly); the files in ocr/ are
+    // served by this app and downloaded only the first time a photo is read.
+    var mctPaddle = null;
+    async function mctPaddleRead(imageDataUrl) {
+      if (!mctPaddle) {
+        var base = new URL('ocr/', document.baseURI).href;
+        var mod = await import(base + 'paddle-ocr.mjs');
+        mctPaddle = await mod.createOcr(base);
+      }
+      var res = await mctPaddle.detect(imageDataUrl);
+      var words = [];
+      (res.texts || []).forEach(function (l) {
+        // Library output: { text, mean (0–1 confidence), box: 4 corner points }.
+        var text = (l.text || '').trim();
+        var conf = typeof l.mean === 'number' ? l.mean : (typeof l.score === 'number' ? l.score : 1);
+        if (!text || conf < 0.5) return;
+        var f;
+        if (Array.isArray(l.box) && l.box.length) {
+          var xs = l.box.map(function (p) { return p[0]; }), ys = l.box.map(function (p) { return p[1]; });
+          f = { left: Math.min.apply(null, xs), top: Math.min.apply(null, ys) };
+          f.width = Math.max.apply(null, xs) - f.left; f.height = Math.max.apply(null, ys) - f.top;
+        } else if (l.frame) {
+          f = l.frame;
+        } else {
+          return;
+        }
+        // "Name:JUAN" → "Name: JUAN" so the label is its own word.
+        text = text.replace(/([A-Za-z]):(?=\S)/g, '$1: '); // only after words, not inside times
+        // A line → words, each given its share of the line's width, so the
+        // app can read a name across its row.
+        var toks = text.split(/\s+/), total = toks.join(' ').length, pos = 0;
+        toks.forEach(function (t) {
+          words.push({ t: t, c: Math.round(conf * 100),
+            x0: f.left + f.width * pos / total, x1: f.left + f.width * (pos + t.length) / total,
+            y0: f.top, y1: f.top + f.height });
+          pos += t.length + 1;
+        });
+      });
+      return { text: mctTextFromWords(words), words: words };
+    }
+
     window.mctReadPhotoText = async function (imageDataUrl) {
+      try {
+        return JSON.stringify(await mctPaddleRead(imageDataUrl));
+      } catch (e) {
+        console.warn('PaddleOCR unavailable, using Tesseract:', e);
+        return mctTesseractRead(imageDataUrl);
+      }
+    };
+
+    // --- Fallback reader: Tesseract with photo clean-up -------------------
+    async function mctTesseractRead(imageDataUrl) {
       if (!window.Tesseract) {
         await mctLoadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
       }
       if (!mctTesseract) mctTesseract = await window.Tesseract.createWorker('eng');
-      // Ask for word boxes too, so the app can read a name across its row.
-      var result = await mctTesseract.recognize(imageDataUrl, {}, { text: true, blocks: true });
-      var data = (result && result.data) || {};
-      var words = [];
-      var push = function (w) {
-        if (w && w.bbox && w.text && w.text.trim()) {
-          words.push({ t: w.text, x0: w.bbox.x0, y0: w.bbox.y0, x1: w.bbox.x1, y1: w.bbox.y1 });
-        }
-      };
-      if (Array.isArray(data.words) && data.words.length) {
-        data.words.forEach(push);
-      } else {
-        (data.blocks || []).forEach(function (b) {
-          (b.paragraphs || []).forEach(function (p) {
-            (p.lines || []).forEach(function (l) { (l.words || []).forEach(push); });
-          });
-        });
-      }
-      return JSON.stringify({ text: data.text || '', words: words });
+      await mctTesseract.setParameters({
+        tessedit_pageseg_mode: '11', // sparse text: labels and stamps scattered on a photo
+        user_defined_dpi: '300',
+        preserve_interword_spaces: '1',
+      });
+      var img = await mctLoadImage(imageDataUrl);
+      var out = { text: true, blocks: true };
+      var dark = mctBinarize(img, 2400, false);   // dark text on light (signs, forms)
+      var ra = await mctTesseract.recognize(dark.canvas, {}, out);
+      var light = mctBinarize(img, 2400, true);   // light text on dark (GPS stamps)
+      var rb = await mctTesseract.recognize(light.canvas, {}, out);
+      var words = mctMerge(
+        mctCollectWords(ra.data || {}, dark.scale, 55),
+        mctCollectWords(rb.data || {}, light.scale, 55));
+      return JSON.stringify({ text: mctTextFromWords(words), words: words });
     };
   </script>
   <script src="flutter_bootstrap.js" async></script>
