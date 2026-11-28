@@ -66,6 +66,23 @@
       });
     }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
 
+    // "Update now" (web): forget the cached old version and load the new one.
+    // Saved records live in the browser database (IndexedDB), which is NOT
+    // cleared here — only the offline copy of the app's own files.
+    window.mctApplyUpdate = async function () {
+      try {
+        if (navigator.serviceWorker) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }
+        if (window.caches) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }
+      } catch (e) { /* reload anyway */ }
+      location.reload();
+    };
+
     // Browsers cannot open the phone's settings: show the steps instead.
     window.mctShowLocationHelp = function () {
       var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||

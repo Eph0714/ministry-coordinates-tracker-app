@@ -9,7 +9,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "91ba90ce53307a1f1ca723c32a0d5a7d
 "assets/assets/icon/app_icon.png": "b422fe18e0b3f06826557b7291161837",
 "assets/assets/territory/territory_boundaries.json": "516be0994ecb18b96ab5c6ea5b22156d",
 "assets/FontManifest.json": "dc3d03800ccca4601324923c0b1d6d57",
-"assets/fonts/MaterialIcons-Regular.otf": "0f64ad89c1d066f4e1c79d91df6da62c",
+"assets/fonts/MaterialIcons-Regular.otf": "d62c75fe815363b72f29c0d87586af53",
 "assets/NOTICES": "56e516f8abfd68d4f18f98f440c6f606",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "33b7d9392238c04c131b6ce224e13711",
 "assets/shaders/ink_sparkle.frag": "ecc85a2e95f5e9f53123dcaf8cb9b6ce",
@@ -27,18 +27,18 @@ const RESOURCES = {"assets/AssetManifest.bin": "91ba90ce53307a1f1ca723c32a0d5a7d
 "canvaskit/skwasm_heavy.wasm": "8034ad26ba2485dab2fd49bdd786837b",
 "favicon.png": "6f5eb9cca80bd1b6207841cf4da5d2e6",
 "flutter.js": "888483df48293866f9f41d3d9274a779",
-"flutter_bootstrap.js": "b4a1198351186575139ce4c07520be95",
+"flutter_bootstrap.js": "3ede5a66a2f52700a79cd51767390b01",
 "icons/Icon-192.png": "795a3ff7ec9814f7c3a86105c2019ff5",
 "icons/Icon-512.png": "74a21f53a736cdb85bf244b8bcd5f190",
 "icons/Icon-maskable-192.png": "795a3ff7ec9814f7c3a86105c2019ff5",
 "icons/Icon-maskable-512.png": "74a21f53a736cdb85bf244b8bcd5f190",
-"index.html": "3b5c8b42a4ae8d73a17d586a8fc9703f",
-"/": "3b5c8b42a4ae8d73a17d586a8fc9703f",
-"main.dart.js": "f909d5b1eec26b12e1b9d70cb646984e",
+"index.html": "4245757617e9b43722c998dff8177d2b",
+"/": "4245757617e9b43722c998dff8177d2b",
+"main.dart.js": "a6292684a7bb1446fbab88f291bc3a34",
 "manifest.json": "2888e3cb38813c72d6e7d0e264087c72",
 "sqflite_sw.js": "aac413f2e0c3b07b416d0ee8e4aa0c36",
 "sqlite3.wasm": "2e9fc1ccbb9d15199fccf405b0ceee53",
-"version.json": "eac55d65bc15c3e1f092f04898cdd39e"};
+"version.json": "02dcd4c97e68a457f5dca5840858e286"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
