@@ -112,8 +112,25 @@
         await mctLoadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
       }
       if (!mctTesseract) mctTesseract = await window.Tesseract.createWorker('eng');
-      var result = await mctTesseract.recognize(imageDataUrl);
-      return (result && result.data && result.data.text) || '';
+      // Ask for word boxes too, so the app can read a name across its row.
+      var result = await mctTesseract.recognize(imageDataUrl, {}, { text: true, blocks: true });
+      var data = (result && result.data) || {};
+      var words = [];
+      var push = function (w) {
+        if (w && w.bbox && w.text && w.text.trim()) {
+          words.push({ t: w.text, x0: w.bbox.x0, y0: w.bbox.y0, x1: w.bbox.x1, y1: w.bbox.y1 });
+        }
+      };
+      if (Array.isArray(data.words) && data.words.length) {
+        data.words.forEach(push);
+      } else {
+        (data.blocks || []).forEach(function (b) {
+          (b.paragraphs || []).forEach(function (p) {
+            (p.lines || []).forEach(function (l) { (l.words || []).forEach(push); });
+          });
+        });
+      }
+      return JSON.stringify({ text: data.text || '', words: words });
     };
   </script>
   <script src="flutter_bootstrap.js" async></script>
