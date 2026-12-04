@@ -57,6 +57,10 @@
       navigator.storage.persist().catch(function () {});
     }
 
+    // Report preview: the printing package loads pdf.js from a CDN unless told
+    // otherwise. Use the copy shipped with the app so it works offline.
+    window.dartPdfJsBaseUrl = new URL('pdfjs/', document.baseURI).href;
+
     // Map attribution starts collapsed as a small (i) (tap it to read it).
     new MutationObserver(function () {
       document.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show:not([data-mct])').forEach(function (el) {
