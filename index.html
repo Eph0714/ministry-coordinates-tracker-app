@@ -21,7 +21,8 @@
   <link rel="manifest" href="manifest.json">
 
   <style>
-    html, body { margin: 0; background: #FFFFFF; }
+    /* No pull-to-refresh or page bounce: a downward stroke (pattern lock, map, lists) stays in the app. */
+    html, body { margin: 0; background: #FFFFFF; overscroll-behavior: none; }
     #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
       justify-content: center; font-family: -apple-system, system-ui, sans-serif; color: #1C1424; }
     #splash img { width: 112px; height: 112px; border-radius: 28px; }
