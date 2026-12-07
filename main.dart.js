@@ -141506,7 +141506,7 @@ case 3:h=a1
 g=c==null
 f=t.N
 e=t.X
-d=A.D(["format","ministry-tracker-backup","format_version",1,"app_version","1.0.21","schema_version",9,"created_at",i.ct(),"encrypted",!g],f,e)
+d=A.D(["format","ministry-tracker-backup","format_version",1,"app_version","1.0.22","schema_version",9,"created_at",i.ct(),"encrypted",!g],f,e)
 if(g){g=A.dw(d,f,e)
 g.j(0,"data",h)
 q=A.ahA(g,null," ")
@@ -141589,7 +141589,7 @@ m=J.M(n)
 if(m.gV(n))throw A.e(B.a_p)
 p=t.R.a(B.as.i_(0,A.at(J.p(m.gS(n),"data")),null))
 s=4
-return A.c(A.a1T(new A.a1R(A.D(["schema_version",9,"app_version","1.0.21"],t.N,t.X)),p),$async$yU)
+return A.c(A.a1T(new A.a1R(A.D(["schema_version",9,"app_version","1.0.22"],t.N,t.X)),p),$async$yU)
 case 4:s=3
 return A.c(q.yN(0,b,!1),$async$yU)
 case 3:s=5
@@ -145529,11 +145529,11 @@ $S:12}
 A.wS.prototype={}
 A.acn.prototype={}
 A.aZD.prototype={
-wY(a){var s="1.0.21"
+wY(a){var s="1.0.22"
 return this.b_F(0)},
 b_F(a){var s=0,r=A.l(t.Bj),q,p=2,o=[],n=this,m,l,k,j
 var $async$wY=A.h(function(b,c){if(b===1){o.push(c)
-s=p}while(true)switch(s){case 0:k="1.0.21"
+s=p}while(true)switch(s){case 0:k="1.0.22"
 n.d=!1
 p=4
 s=7
@@ -146100,7 +146100,7 @@ var $async$Lt=A.h(function(a,b){if(a===1)return A.i(b,r)
 while(true)switch(s){case 0:o=A
 s=3
 return A.c(p.Eb(),$async$Lt)
-case 3:q=o.D(["id",b,"name","Ministry Coordinates Tracker (web)","type","web","os","Web","appVersion","1.0.21"],t.N,t.X)
+case 3:q=o.D(["id",b,"name","Ministry Coordinates Tracker (web)","type","web","os","Web","appVersion","1.0.22"],t.N,t.X)
 s=1
 break
 case 1:return A.j(q,r)}})
@@ -160427,7 +160427,7 @@ q=A.bR(!1,m,m,m,!0,m,m,!0,m,B.bJE,B.Fm,m,m,new A.aVu(a),!1,m,m,m,B.bEV,m,B.zP,m,
 p=J.bd(k.b)
 n=J.bd(k.b)===1?"":"s"
 n=A.b([q,B.dJ,A.bR(!1,m,m,m,!0,m,m,!0,m,m,B.adX,m,m,new A.aVv(a,k),!1,m,m,m,A.B(""+p+" record"+n+" \xb7 for importing on another phone",m,m,m,m,m,m,m,m,m),m,B.bDe,m,m,m,m),B.dJ,A.bR(!1,m,m,m,!0,m,m,!0,m,m,B.act,m,m,new A.aVw(a),!1,m,m,m,B.bCd,m,B.bDP,m,m,m,m)],g)
-return A.e9(i,m,A.dj(A.b([new A.ajW(h,m),B.cw,B.bOA,new A.nG(f,m),B.cw,B.bOy,B.bOu,B.cw,B.bOB,new A.nG(e,m),B.cw,B.bOC,new A.nG(d,m),B.cw,B.bOw,new A.nG(c,m),B.cw,B.bOx,new A.nG(s,m),B.cw,B.bOz,new A.nG(o,m),B.cw,B.bOE,new A.nG(n,m),B.cw,B.bOD,B.a_r,B.cw,B.bOv,new A.nG(A.b([A.bR(!1,m,m,m,!0,m,m,!0,m,m,B.ae5,m,m,m,!1,m,m,m,A.B("Version 1.0.21 \xb7 OpenFreeMap / Esri maps",m,m,m,m,m,m,m,m,m),m,B.bDw,m,m,m,m),B.bQ_,B.afQ,B.afS],g),m)],g),m,m,m,B.Dz,m,B.a2,!1),m,m,760)},
+return A.e9(i,m,A.dj(A.b([new A.ajW(h,m),B.cw,B.bOA,new A.nG(f,m),B.cw,B.bOy,B.bOu,B.cw,B.bOB,new A.nG(e,m),B.cw,B.bOC,new A.nG(d,m),B.cw,B.bOw,new A.nG(c,m),B.cw,B.bOx,new A.nG(s,m),B.cw,B.bOz,new A.nG(o,m),B.cw,B.bOE,new A.nG(n,m),B.cw,B.bOD,B.a_r,B.cw,B.bOv,new A.nG(A.b([A.bR(!1,m,m,m,!0,m,m,!0,m,m,B.ae5,m,m,m,!1,m,m,m,A.B("Version 1.0.22 \xb7 OpenFreeMap / Esri maps",m,m,m,m,m,m,m,m,m),m,B.bDw,m,m,m,m),B.bQ_,B.afQ,B.afS],g),m)],g),m,m,m,B.Dz,m,B.a2,!1),m,m,760)},
 Fz(a){return this.aVl(a)},
 aVl(a){var s=0,r=A.l(t.H),q=1,p=[],o,n,m,l,k,j,i
 var $async$Fz=A.h(function(b,c){if(b===1){p.push(c)
@@ -160561,8 +160561,8 @@ $S:320}
 A.aoq.prototype={
 D(a){var s=null,r=A.ag(a,!0,t.Wm),q=r.b,p=q!=null,o=A.bP(B.wp,p?B.aJ:B.ax,s,s,s),n=A.B(p?"Update available \u2014 version "+q.a:"Check for updates",s,s,s,s,s,s,s,s,s),m=r.c
 if(m)p="Checking\u2026"
-else if(p)p="Tap to update (you have 1.0.21)"
-else p=r.d==null?"You have version 1.0.21":"You have the latest version (1.0.21)"
+else if(p)p="Tap to update (you have 1.0.22)"
+else p=r.d==null?"You have version 1.0.22":"You have the latest version (1.0.22)"
 p=A.B(p,s,s,s,s,s,s,s,s,s)
 m=m?B.d0:s
 return A.bR(!1,s,s,s,!0,s,s,!0,s,B.bIy,o,s,s,new A.bpz(q,a,r),!1,s,s,s,p,s,n,s,s,m,s)}}
@@ -160584,7 +160584,7 @@ case 4:s=7
 return A.c(A.ar2(n,o),$async$$0)
 case 7:s=5
 break
-case 6:A.bw(n,m.d==null?"Could not check \u2014 are you online?":"You have the latest version (1.0.21)",B.aN,B.wq)
+case 6:A.bw(n,m.d==null?"Could not check \u2014 are you online?":"You have the latest version (1.0.22)",B.aN,B.wq)
 case 5:case 1:return A.j(q,r)}})
 return A.k($async$$0,r)},
 $S:2}
@@ -160609,7 +160609,7 @@ A.nG.prototype={
 D(a){var s=null
 return A.hz(A.as(this.c,B.G,s,B.u,B.x,0,B.F),s,s,s,s,s,s)}}
 A.bwT.prototype={
-$1(a){var s=null,r=this.a,q=t.p,p=A.b([A.B("Version "+r.a+" is ready. You have 1.0.21.",s,s,s,s,s,B.ez,B.bq,s,s)],q),o=r.b
+$1(a){var s=null,r=this.a,q=t.p,p=A.b([A.B("Version "+r.a+" is ready. You have 1.0.22.",s,s,s,s,s,B.ez,B.bq,s,s)],q),o=r.b
 if(o.length!==0)B.h.H(p,A.b([B.aG,B.bF1,B.bg,A.B(A.aC(o,"\r",""),s,s,s,s,s,B.hR,s,s,s)],q))
 p.push(B.aG)
 p.push(A.B("The app will reload with the new version. Your saved records are kept.",s,s,s,s,s,B.j6,s,s,s))
@@ -181206,7 +181206,7 @@ B.bFi=new A.J("Unlock",null,null,null,null,null,null,null,null,null,null)
 B.bFj=new A.J("COMPLETE VISIT HISTORY",null,B.dU,null,null,null,null,null,null,null,null)
 B.bFk=new A.J("After creating it, add a recovery e-mail in GoPreach (Manage Account Recovery) so you can reset a forgotten password.",null,B.bR,null,null,null,null,null,null,null,null)
 B.bFl=new A.J("Bible Studies",null,null,null,null,null,null,null,null,null,null)
-B.bFn=new A.J("Created by EMF I.T. Solutions Inc. \xb7 v1.0.21",null,B.kP,null,null,null,null,null,null,null,null)
+B.bFn=new A.J("Created by EMF I.T. Solutions Inc. \xb7 v1.0.22",null,B.kP,null,null,null,null,null,null,null,null)
 B.bFo=new A.J("Type the username and password you use to sign in to GoPreach. GoPreach checks them; they are never shown.",null,B.hR,null,null,null,null,null,null,null,null)
 B.Yp=new A.J("Changes Needing Review",null,null,null,null,null,null,null,null,null,null)
 B.bxL=new A.E(!0,null,null,null,null,null,13.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
