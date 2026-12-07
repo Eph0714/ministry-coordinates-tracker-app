@@ -95,7 +95,8 @@
       var android = /Android/i.test(ua);
       var offer = null, open = false;
       var SHARE = '<svg class="share" viewBox="0 0 16 18" aria-label="Share"><path d="M8 1v10M4.5 4.5 8 1l3.5 3.5M3 7.5H1.5v9h13v-9H13" fill="none" stroke="#2F6FE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      var KEEP = 'It opens full screen like an app, works without internet, and keeps your records on this phone.';
+      var device = ios || android ? 'phone' : 'computer';
+      var KEEP = 'It opens in its own window like an app, works without internet, and keeps your records on this ' + device + '.';
 
       function el(id) { return document.getElementById(id); }
       function close(later) {
@@ -108,7 +109,7 @@
         if (open || get('sessionStorage', LATER) === '1') return;
         var body = el('mct-install-body'), go = el('mct-install-go');
         if (kind === 'prompt') {
-          body.innerHTML = '<p>Add the app to this phone\'s home screen. ' + KEEP + '</p>';
+          body.innerHTML = '<p>' + (device === 'phone' ? 'Add the app to this phone\'s home screen. ' : 'Install the app on this computer. ') + KEEP + '</p>';
           go.textContent = 'Install';
         } else if (kind === 'ios') {
           body.innerHTML = '<ol><li>Tap the Share button ' + SHARE + ' in Safari\'s toolbar.</li>' +
