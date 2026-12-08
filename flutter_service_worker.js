@@ -13,7 +13,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "fd3d2256371decf97267e7e35542649d
 "assets/assets/icon/app_icon_in_app.png": "2083feae2718551aac65703dcd4bb2ec",
 "assets/assets/territory/territory_boundaries.json": "516be0994ecb18b96ab5c6ea5b22156d",
 "assets/FontManifest.json": "dc3d03800ccca4601324923c0b1d6d57",
-"assets/fonts/MaterialIcons-Regular.otf": "2c8af9aeafb7375b76938d3d900b641b",
+"assets/fonts/MaterialIcons-Regular.otf": "85b71eeae490c4620fdfd208e67f4e34",
 "assets/NOTICES": "4decf319adea34debc09760560179a58",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "33b7d9392238c04c131b6ce224e13711",
 "assets/shaders/ink_sparkle.frag": "ecc85a2e95f5e9f53123dcaf8cb9b6ce",
@@ -31,14 +31,14 @@ const RESOURCES = {"assets/AssetManifest.bin": "fd3d2256371decf97267e7e35542649d
 "canvaskit/skwasm_heavy.wasm": "8034ad26ba2485dab2fd49bdd786837b",
 "favicon.png": "6f5eb9cca80bd1b6207841cf4da5d2e6",
 "flutter.js": "888483df48293866f9f41d3d9274a779",
-"flutter_bootstrap.js": "38fe6982f4faeebd8afb5443e8ac7d7f",
+"flutter_bootstrap.js": "e3aeedeffbada6a497d994dce82bb4ff",
 "icons/Icon-192.png": "795a3ff7ec9814f7c3a86105c2019ff5",
 "icons/Icon-512.png": "74a21f53a736cdb85bf244b8bcd5f190",
 "icons/Icon-maskable-192.png": "795a3ff7ec9814f7c3a86105c2019ff5",
 "icons/Icon-maskable-512.png": "74a21f53a736cdb85bf244b8bcd5f190",
 "index.html": "9677140cc04a09d899b94ff52a9583ce",
 "/": "9677140cc04a09d899b94ff52a9583ce",
-"main.dart.js": "aaea49c876f5f35ca4835fdc000302e0",
+"main.dart.js": "630a7c6d9a9465a2160f5e0c5e629b35",
 "manifest.json": "9034c049113f76cf38816befa6b2d021",
 "ocr/models/ch_PP-OCRv4_det_infer.onnx": "99ca4e01884f8cfabe76acfd777d8cea",
 "ocr/models/en_PP-OCRv5_mobile_rec.onnx": "388fe16ae81e9adc116c23796ca6c49e",
@@ -52,7 +52,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "fd3d2256371decf97267e7e35542649d
 "pdfjs/pdf.worker.min.js": "472649be978ae3c9e0d522792943387e",
 "sqflite_sw.js": "aac413f2e0c3b07b416d0ee8e4aa0c36",
 "sqlite3.wasm": "2e9fc1ccbb9d15199fccf405b0ceee53",
-"version.json": "3d0a8471b17cfb9741e0af0801cfe0ce"};
+"version.json": "4c89211460695d5c8dd67648690b277e"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
