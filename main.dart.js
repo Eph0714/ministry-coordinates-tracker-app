@@ -37727,12 +37727,13 @@ if(A.an(o)*12+A.aq(o)===g){o=new A.af(A.bA(h.$1(m.h(n,"effectiveFrom"))+432e5,0,
 m=A.an(o)*12+A.aq(o)===g}else m=l}else m=l
 if(m)s.push(n)}B.f.cl(s,new A.bvD(h))
 if(s.length!==0)return A.au(J.o(B.f.gS(s),j))
+if(a!=null)return a
 k=new A.bvF(h)
 f=A.b([],f)
 for(s=e.length,r=0;r<e.length;e.length===s||(0,A.w)(e),++r){n=e[r]
 if(J.o(n,i)==null&&k.$1(n)<=g)f.push(n)}B.f.cl(f,new A.bvE(k,h))
 if(f.length!==0)return A.au(J.o(B.f.gS(f),j))
-return a},
+return null},
 bFN(a,b){var s=a<0?0:a,r=b<0?0:b,q=s*60+r
 return new A.Yv(B.h.aA(q,60),B.h.ak(q,60))},
 bzX(a){var s=a<0?0:a
@@ -141767,7 +141768,7 @@ case 3:h=a1
 g=c==null
 f=t.N
 e=t.X
-d=A.G(["format","ministry-tracker-backup","format_version",1,"app_version","1.0.36","schema_version",10,"created_at",i.cu(),"encrypted",!g],f,e)
+d=A.G(["format","ministry-tracker-backup","format_version",1,"app_version","1.0.37","schema_version",10,"created_at",i.cu(),"encrypted",!g],f,e)
 if(g){g=A.dm(d,f,e)
 g.j(0,"data",h)
 q=A.ai1(g,null," ")
@@ -141850,7 +141851,7 @@ m=J.L(n)
 if(m.gW(n))throw A.f(B.a0C)
 p=t.R.a(B.al.hb(0,A.au(J.o(m.gS(n),"data")),null))
 s=4
-return A.c(A.a2q(new A.a2o(A.G(["schema_version",10,"app_version","1.0.36"],t.N,t.X)),p),$async$za)
+return A.c(A.a2q(new A.a2o(A.G(["schema_version",10,"app_version","1.0.37"],t.N,t.X)),p),$async$za)
 case 4:s=3
 return A.c(q.z2(0,b,!1),$async$za)
 case 3:s=5
@@ -146317,12 +146318,12 @@ $S:9}
 A.x7.prototype={}
 A.UG.prototype={}
 A.b_B.prototype={
-xi(a){var s=39,r="1.0.36"
+xi(a){var s=40,r="1.0.37"
 return this.b0Y(0)},
 b0Y(a){var s=0,r=A.l(t.Bj),q,p=2,o=[],n=this,m,l,k,j,i
 var $async$xi=A.h(function(b,c){if(b===1){o.push(c)
-s=p}while(true)switch(s){case 0:k=39
-j="1.0.36"
+s=p}while(true)switch(s){case 0:k=40
+j="1.0.37"
 n.d=!1
 p=4
 s=7
@@ -147200,7 +147201,7 @@ var $async$LZ=A.h(function(a,b){if(a===1)return A.i(b,r)
 while(true)switch(s){case 0:o=A
 s=3
 return A.c(p.EG(),$async$LZ)
-case 3:q=o.G(["id",b,"name","Ministry Coordinates Tracker (web)","type","web","os","Web","appVersion","1.0.36"],t.N,t.X)
+case 3:q=o.G(["id",b,"name","Ministry Coordinates Tracker (web)","type","web","os","Web","appVersion","1.0.37"],t.N,t.X)
 s=1
 break
 case 1:return A.j(q,r)}})
@@ -163209,7 +163210,7 @@ q=A.bL(!1,m,m,m,!0,m,m,!0,m,B.bN6,B.Gq,m,m,new A.aWr(a),!1,m,m,m,B.bHx,m,B.Ay,m,
 p=J.bc(k.b)
 n=J.bc(k.b)===1?"":"s"
 n=A.b([q,B.dQ,A.bL(!1,m,m,m,!0,m,m,!0,m,m,B.afO,m,m,new A.aWs(a,k),!1,m,m,m,A.A(""+p+" record"+n+" \xb7 for importing on another phone",m,m,m,m,m,m,m,m,m),m,B.bFH,m,m,m,m),B.dQ,A.bL(!1,m,m,m,!0,m,m,!0,m,m,B.aeb,m,m,new A.aWk(a),!1,m,m,m,B.bEz,m,B.bGp,m,m,m,m)],g)
-return A.dr(i,m,A.d0(A.b([new A.ako(h,m),B.ct,B.bTf,new A.mC(f,m),B.ct,B.bTd,B.bT8,B.ct,B.bTb,new A.mC(e,m),B.ct,B.bTg,new A.mC(d,m),B.ct,B.bTh,new A.mC(c,m),B.ct,B.bTa,new A.mC(b,m),B.ct,B.bTc,new A.mC(s,m),B.ct,B.bTe,new A.mC(o,m),B.ct,B.bTj,new A.mC(n,m),B.ct,B.bTi,B.a0E,B.ct,B.bT9,new A.mC(A.b([A.bL(!1,m,m,m,!0,m,m,!0,m,m,B.ag0,m,m,m,!1,m,m,m,A.A("Version 1.0.36 \xb7 OpenFreeMap / Esri maps",m,m,m,m,m,m,m,m,m),m,B.bG0,m,m,m,m),B.bUE,B.ahI,B.ahJ],g),m)],g),m,m,m,B.a96,m,B.Y,!1),m,m,760)},
+return A.dr(i,m,A.d0(A.b([new A.ako(h,m),B.ct,B.bTf,new A.mC(f,m),B.ct,B.bTd,B.bT8,B.ct,B.bTb,new A.mC(e,m),B.ct,B.bTg,new A.mC(d,m),B.ct,B.bTh,new A.mC(c,m),B.ct,B.bTa,new A.mC(b,m),B.ct,B.bTc,new A.mC(s,m),B.ct,B.bTe,new A.mC(o,m),B.ct,B.bTj,new A.mC(n,m),B.ct,B.bTi,B.a0E,B.ct,B.bT9,new A.mC(A.b([A.bL(!1,m,m,m,!0,m,m,!0,m,m,B.ag0,m,m,m,!1,m,m,m,A.A("Version 1.0.37 \xb7 OpenFreeMap / Esri maps",m,m,m,m,m,m,m,m,m),m,B.bG0,m,m,m,m),B.bUE,B.ahI,B.ahJ],g),m)],g),m,m,m,B.a96,m,B.Y,!1),m,m,760)},
 G1(a){return this.aWD(a)},
 aWD(a){var s=0,r=A.l(t.H),q=1,p=[],o,n,m,l,k,j,i
 var $async$G1=A.h(function(b,c){if(b===1){p.push(c)
@@ -163346,8 +163347,8 @@ $S:354}
 A.aoN.prototype={
 D(a){var s=null,r=A.a9(a,!0,t.Wm),q=r.c,p=q!=null,o=A.bS(B.x0,p?B.aF:B.aw,s,s,s),n=A.A(p?"Update available \u2014 version "+q.a:"Check for updates",s,s,s,s,s,s,s,s,s),m=r.d
 if(m)p="Checking\u2026"
-else if(p)p="Tap to update (you have 1.0.36)"
-else p=r.e==null?"You have version 1.0.36":"You have the latest version (1.0.36)"
+else if(p)p="Tap to update (you have 1.0.37)"
+else p=r.e==null?"You have version 1.0.37":"You have the latest version (1.0.37)"
 p=A.A(p,s,s,s,s,s,s,s,s,s)
 m=m?B.cN:s
 return A.bL(!1,s,s,s,!0,s,s,!0,s,B.bLr,o,s,s,new A.bs3(q,a,r),!1,s,s,s,p,s,n,s,s,m,s)}}
@@ -163369,7 +163370,7 @@ case 4:s=7
 return A.c(A.arr(n,o),$async$$0)
 case 7:s=5
 break
-case 6:A.b2(n,m.e==null?"Could not check \u2014 are you online?":"You have the latest version (1.0.36)",B.aN,B.m4)
+case 6:A.b2(n,m.e==null?"Could not check \u2014 are you online?":"You have the latest version (1.0.37)",B.aN,B.m4)
 case 5:case 1:return A.j(q,r)}})
 return A.k($async$$0,r)},
 $S:2}
@@ -163394,7 +163395,7 @@ A.mC.prototype={
 D(a){var s=null
 return A.fV(A.av(this.c,B.G,s,B.u,B.x,0,B.E),s,s,s,s,s,s)}}
 A.bzP.prototype={
-$1(a){var s=null,r=this.a,q=t.p,p=A.b([A.A("Version "+r.a+" is ready. You have 1.0.36.",s,s,s,s,s,B.ep,B.bi,s,s)],q),o=r.b
+$1(a){var s=null,r=this.a,q=t.p,p=A.b([A.A("Version "+r.a+" is ready. You have 1.0.37.",s,s,s,s,s,B.ep,B.bi,s,s)],q),o=r.b
 if(o.length!==0)B.f.G(p,A.b([B.av,B.bHG,B.b9,A.A(A.ar(o,"\r",""),s,s,s,s,s,B.he,s,s,s)],q))
 p.push(B.av)
 p.push(A.A("The app will reload with the new version. Your saved records are kept.",s,s,s,s,s,B.i4,s,s,s))
@@ -184412,7 +184413,7 @@ B.bI_=new A.I("COMPLETE VISIT HISTORY",null,B.e1,null,null,null,null,null,null,n
 B.bI0=new A.I("After creating it, add a recovery e-mail in GoPreach (Manage Account Recovery) so you can reset a forgotten password.",null,B.bf,null,null,null,null,null,null,null,null)
 B.bI2=new A.I("This app has no username and password yet, so there is nothing to log out of: anyone holding this phone can open it. Set up a username and password, and Log Out will then ask for them.",null,null,null,null,null,null,null,null,null,null)
 B.bI3=new A.I("This day is made of several records. Choose the one to edit.",null,B.cm,null,null,null,null,null,null,null,null)
-B.bI4=new A.I("Created by EMF I.T. Solutions Inc. \xb7 v1.0.36",null,B.l2,null,null,null,null,null,null,null,null)
+B.bI4=new A.I("Created by EMF I.T. Solutions Inc. \xb7 v1.0.37",null,B.l2,null,null,null,null,null,null,null,null)
 B.bI5=new A.I("Type the username and password you use to sign in to GoPreach. GoPreach checks them; they are never shown.",null,B.he,null,null,null,null,null,null,null,null)
 B.Zy=new A.I("Changes Needing Review",null,null,null,null,null,null,null,null,null,null)
 B.bI7=new A.I("Send a new code",null,null,null,null,null,null,null,null,null,null)
