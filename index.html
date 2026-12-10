@@ -202,6 +202,10 @@
           const keys = await caches.keys();
           await Promise.all(keys.map(function (k) { return caches.delete(k); }));
         }
+        // The browser may still hold the old app files for a while: fetch fresh copies first, so the reload
+        // really starts the new version.
+        await Promise.all(['./', 'index.html', 'flutter_bootstrap.js', 'flutter.js', 'main.dart.js', 'version.json', 'manifest.json']
+          .map(function (f) { return fetch(f, { cache: 'reload' }).catch(function () {}); }));
       } catch (e) { /* reload anyway */ }
       location.reload();
     };
