@@ -189,25 +189,76 @@
       });
     }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
 
-    // "Update now" (web): forget the cached old version and load the new one.
-    // Saved records live in the browser database (IndexedDB), which is NOT
-    // cleared here — only the offline copy of the app's own files.
-    window.mctApplyUpdate = async function () {
+    // "Update Now" (web): download the new version, check it, then reload into it.
+    // Saved records, settings and the GoPreach link live in the browser's storage (IndexedDB, localStorage), which is
+    // NOT touched here: only the offline copy of the app's own files is replaced.
+    // onProgress(phase, receivedBytes, totalBytes or -1): 'preparing' | 'downloading' | 'verifying' | 'installing'.
+    // Fails with "not-ready" when the server does not have that version yet, or "offline".
+    window.mctApplyUpdate = async function (version, build, onProgress) {
+      var report = function (phase, received, total) {
+        try { if (onProgress) onProgress(phase, received || 0, total > 0 ? total : -1); } catch (e) { /* the page is going */ }
+      };
+      var deployed = async function () {
+        var r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw new Error('offline');
+        return r.json();
+      };
+      var matches = function (v) {
+        return v && (!version || v.version === version) && (!(build > 0) || Number(v.build_number) >= build);
+      };
+      report('preparing');
+      // First make sure the server really has the new version (and that we are online): until then nothing is removed,
+      // so the app keeps opening offline.
+      var v;
+      try { v = await deployed(); } catch (e) { throw new Error('offline'); }
+      if (!matches(v)) throw new Error('not-ready');
+      // The offline copy (service worker cache) would answer with the old files: drop it first.
+      if (navigator.serviceWorker) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }
+      if (window.caches) {
+        var keys = await caches.keys();
+        await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }
+      // main.dart.js is almost all of the app: its bytes are the real download progress. The server sends it
+      // compressed, so its own Content-Length is not the size the browser counts: the release adds the real size to
+      // version.json (main_dart_js_bytes). Without it the total is unknown and no percentage is shown.
+      report('downloading', 0, -1);
+      var res;
+      try { res = await fetch('main.dart.js', { cache: 'reload' }); } catch (e) { throw new Error('offline'); }
+      if (!res.ok) throw new Error('offline');
+      var enc = (res.headers.get('content-encoding') || '').toLowerCase();
+      var len = Number(res.headers.get('content-length')) || 0;
+      var total = (!enc || enc === 'identity') && len > 0 ? len : Number(v.main_dart_js_bytes) || -1;
+      var received = 0;
       try {
-        if (navigator.serviceWorker) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        if (res.body && res.body.getReader) {
+          var reader = res.body.getReader();
+          for (;;) {
+            var chunk = await reader.read();
+            if (chunk.done) break;
+            received += chunk.value.length;
+            report('downloading', received, total);
+          }
+        } else {
+          received = (await res.arrayBuffer()).byteLength;
+          report('downloading', received, total);
         }
-        if (window.caches) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(function (k) { return caches.delete(k); }));
-        }
-        // The browser may still hold the old app files for a while: fetch fresh copies first, so the reload
-        // really starts the new version.
-        await Promise.all(['./', 'index.html', 'flutter_bootstrap.js', 'flutter.js', 'main.dart.js', 'version.json', 'manifest.json']
-          .map(function (f) { return fetch(f, { cache: 'reload' }).catch(function () {}); }));
-      } catch (e) { /* reload anyway */ }
-      location.reload();
+        await Promise.all(['./', 'index.html', 'flutter_bootstrap.js', 'flutter.js', 'manifest.json']
+          .map(function (f) { return fetch(f, { cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error('offline'); }); }));
+      } catch (e) { throw new Error('offline'); }
+      report('verifying', received, total);
+      if (received <= 0 || (total > 0 && received !== total)) throw new Error('offline');
+      if (!matches(await deployed())) throw new Error('not-ready');
+      report('installing', received, total);
+      try { localStorage.setItem('mct_update_pending', (version || '') + (build > 0 ? '+' + build : '')); } catch (e) {}
+      setTimeout(function () { location.reload(); }, 600);
+    };
+    // The update started before the reload (so the new version can say "Update completed successfully!").
+    window.mctUpdateMarker = function () { try { return localStorage.getItem('mct_update_pending'); } catch (e) { return null; } };
+    window.mctSetUpdateMarker = function (m) {
+      try { if (m == null) localStorage.removeItem('mct_update_pending'); else localStorage.setItem('mct_update_pending', m); } catch (e) {}
     };
 
     // Browsers cannot open the phone's settings: show the steps instead.
