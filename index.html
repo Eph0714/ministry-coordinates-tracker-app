@@ -219,7 +219,8 @@
       }
       if (window.caches) {
         var keys = await caches.keys();
-        await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        // The report fonts kept for offline use stay (they are the same in every version).
+        await Promise.all(keys.filter(function (k) { return k !== MCT_KEPT; }).map(function (k) { return caches.delete(k); }));
       }
       // main.dart.js is almost all of the app: its bytes are the real download progress. The server sends it
       // compressed, so its own Content-Length is not the size the browser counts: the release adds the real size to
@@ -460,6 +461,31 @@
         if (mctWorkerBroken) mctPaddleReady().catch(function () {});
       });
     };
+
+    // The report fonts (Export / Print Records, Group reports, Meeting and Cart Assignment): fetched once, a few seconds
+    // after the app opens, and kept in the browser, so a report can be made with no or a weak connection. They are small
+    // (2.6 MB) and the same in every version, so an update keeps them.
+    var MCT_KEPT = 'mct-kept-assets-v1';
+    var MCT_REPORT_FONTS = ['Roboto-Regular', 'Roboto-Bold', 'RobotoCondensed-Regular', 'RobotoCondensed-Bold', 'Lato-Regular', 'Lato-Bold', 'Lato-Black']
+      .map(function (f) { return 'assets/assets/fonts/' + f + '.ttf'; });
+    window.mctKeptAsset = async function (url) {
+      try {
+        if (!window.caches) return null;
+        var r = await (await caches.open(MCT_KEPT)).match(url);
+        return r ? new Uint8Array(await r.arrayBuffer()) : null;
+      } catch (e) { return null; }
+    };
+    window.addEventListener('load', function () {
+      setTimeout(async function () {
+        try {
+          if (!window.caches || navigator.onLine === false) return;
+          var c = await caches.open(MCT_KEPT);
+          for (var i = 0; i < MCT_REPORT_FONTS.length; i++) {
+            if (!(await c.match(MCT_REPORT_FONTS[i]))) { try { await c.add(MCT_REPORT_FONTS[i]); } catch (e) {} }
+          }
+        } catch (e) {}
+      }, 4000);
+    });
 
     // On Wi-Fi, quietly fetch the photo reader a few seconds after the app
     // opens, so the first photo is quick. Never on mobile data / Data Saver
