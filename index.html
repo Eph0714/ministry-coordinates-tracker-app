@@ -528,6 +528,29 @@
       return { text: mctTextFromWords(words), words: words };
     }
 
+    // Digital zoom of the Capture Coordinates camera (when the camera itself cannot zoom): the centre of the picture
+    // (`fraction` of each side), so the reader sees what the person saw. Enlarged to at least 1600 px on its long side,
+    // so small text stays big enough to read. Returns a blob: address (the earlier one is released).
+    var mctCropUrl = null;
+    window.mctCropPhoto = async function (src, fraction) {
+      var img = await mctLoadImage(src);
+      var f = Math.max(0.05, Math.min(1, fraction));
+      var sw = Math.max(1, Math.round(img.naturalWidth * f)), sh = Math.max(1, Math.round(img.naturalHeight * f));
+      var sx = Math.round((img.naturalWidth - sw) / 2), sy = Math.round((img.naturalHeight - sh) / 2);
+      var up = Math.max(1, Math.min(3, 1600 / Math.max(sw, sh)));
+      var c = document.createElement('canvas');
+      c.width = Math.round(sw * up); c.height = Math.round(sh * up);
+      var g = c.getContext('2d');
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      var blob = await new Promise(function (resolve, reject) {
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('Could not crop the picture')); }, 'image/jpeg', 0.92);
+      });
+      if (mctCropUrl) { try { URL.revokeObjectURL(mctCropUrl); } catch (e) {} }
+      mctCropUrl = URL.createObjectURL(blob);
+      return mctCropUrl;
+    };
+
     window.mctReadPhotoText = async function (imageDataUrl) {
       try {
         return JSON.stringify(await mctPaddleRead(imageDataUrl));
