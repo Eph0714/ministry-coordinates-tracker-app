@@ -55,7 +55,7 @@ self.onmessage = async (e) => {
     const [ocr, img] = await Promise.all([ready(), imageData(src, maxSide || 1600)]);
     const res = await ocr.detect(img);
     const texts = (res.texts || []).map((t) => ({ text: t.text, mean: t.mean, score: t.score, box: t.box, frame: t.frame }));
-    self.postMessage({ id, ok: true, texts });
+    self.postMessage({ id, ok: true, texts, w: img.width, h: img.height });
   } catch (err) {
     self.postMessage({ id, ok: false, error: String((err && (err.stack || err.message)) || err) });
   }

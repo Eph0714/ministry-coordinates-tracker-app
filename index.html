@@ -512,16 +512,18 @@
       return { data: d.data, width: d.width, height: d.height };
     }
 
-    async function mctPaddleRead(imageSrc) {
+    async function mctPaddleRead(imageSrc, maxSide) {
       var res;
       try {
         // Normal path: open, resize and read the photo in the background worker.
-        res = await mctWorkerCall({ type: 'read', src: imageSrc, maxSide: MCT_MAX_SIDE });
+        res = await mctWorkerCall({ type: 'read', src: imageSrc, maxSide: maxSide || MCT_MAX_SIDE });
       } catch (e) {
         if (!mctWorkerBroken) throw e; // a real reading error: let the fallback handle it
         // Old browser without module workers: read on the page.
         var ocr = await mctPaddleReady();
-        res = await ocr.detect(await mctImageInput(imageSrc));
+        var input = await mctImageInput(imageSrc);
+        res = await ocr.detect(input);
+        res.w = input.width; res.h = input.height;
       }
       var words = [];
       (res.texts || []).forEach(function (l) {
@@ -551,7 +553,8 @@
           pos += t.length + 1;
         });
       });
-      return { text: mctTextFromWords(words), words: words };
+      // The size of the image the word boxes are measured in (the live camera places them on the screen with it).
+      return { text: mctTextFromWords(words), words: words, w: res.w, h: res.h };
     }
 
     // Digital zoom of the Capture Coordinates camera (when the camera itself cannot zoom): the centre of the picture
@@ -577,13 +580,42 @@
       return mctCropUrl;
     };
 
-    window.mctReadPhotoText = async function (imageDataUrl) {
+    // maxSide: optional; the live camera reads small stills (960 px) so they come back quickly. The live camera
+    // never falls back to Tesseract (too slow to repeat every few seconds).
+    window.mctReadPhotoText = async function (imageDataUrl, maxSide) {
       try {
-        return JSON.stringify(await mctPaddleRead(imageDataUrl));
+        return JSON.stringify(await mctPaddleRead(imageDataUrl, maxSide));
       } catch (e) {
+        if (maxSide) throw e;
         console.warn('PaddleOCR unavailable, using Tesseract:', e);
         return mctTesseractRead(imageDataUrl);
       }
+    };
+
+    // A part of a picture (x, y, w, h: 0–1 of its width / height) for reading only what is inside one camera guide.
+    // Enlarged to at least 1600 px on its long side (at most 3×), so small text stays readable. Returns a blob: address
+    // (the app releases it once read).
+    window.mctCropPhotoRect = async function (src, x, y, w, h) {
+      var img = await mctLoadImage(src);
+      var W = img.naturalWidth, H = img.naturalHeight;
+      var sx = Math.max(0, Math.round(x * W)), sy = Math.max(0, Math.round(y * H));
+      var sw = Math.max(1, Math.min(W - sx, Math.round(w * W))), sh = Math.max(1, Math.min(H - sy, Math.round(h * H)));
+      var up = Math.max(1, Math.min(3, 1600 / Math.max(sw, sh)));
+      var c = document.createElement('canvas');
+      c.width = Math.round(sw * up); c.height = Math.round(sh * up);
+      var g = c.getContext('2d');
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      var blob = await new Promise(function (resolve, reject) {
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('Could not crop the picture')); }, 'image/jpeg', 0.92);
+      });
+      return URL.createObjectURL(blob);
+    };
+
+    // The width / height of a picture (to place the camera's guides on it).
+    window.mctImageAspect = async function (src) {
+      var img = await mctLoadImage(src);
+      return img.naturalWidth / Math.max(1, img.naturalHeight);
     };
 
     // --- Fallback reader: Tesseract with photo clean-up -------------------
@@ -613,7 +645,7 @@
       var words = mctMerge(
         mctCollectWords(ra.data || {}, dark.scale, 55),
         mctCollectWords(rb.data || {}, light.scale, 55));
-      return JSON.stringify({ text: mctTextFromWords(words), words: words });
+      return JSON.stringify({ text: mctTextFromWords(words), words: words, w: img.naturalWidth, h: img.naturalHeight });
     };
   </script>
   <script src="flutter_bootstrap.js" async></script>
