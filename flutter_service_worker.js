@@ -34,14 +34,14 @@ const RESOURCES = {"assets/AssetManifest.bin": "2a68139c44b9661bccd07a4810f89bbd
 "canvaskit/skwasm_heavy.wasm": "8034ad26ba2485dab2fd49bdd786837b",
 "favicon.png": "6f5eb9cca80bd1b6207841cf4da5d2e6",
 "flutter.js": "888483df48293866f9f41d3d9274a779",
-"flutter_bootstrap.js": "2505a373b7bc6d163e762a7056cd2bd2",
+"flutter_bootstrap.js": "6a6cade8e9e0ac6976e1a12213228562",
 "icons/Icon-192.png": "795a3ff7ec9814f7c3a86105c2019ff5",
 "icons/Icon-512.png": "74a21f53a736cdb85bf244b8bcd5f190",
 "icons/Icon-maskable-192.png": "795a3ff7ec9814f7c3a86105c2019ff5",
 "icons/Icon-maskable-512.png": "74a21f53a736cdb85bf244b8bcd5f190",
 "index.html": "8458dcd5ccaaac105221be23a63b7d2a",
 "/": "8458dcd5ccaaac105221be23a63b7d2a",
-"main.dart.js": "c78203b035a0690c1c38bae8d6a6d922",
+"main.dart.js": "1acc6c817b9fb6dba086724b954df52e",
 "manifest.json": "9034c049113f76cf38816befa6b2d021",
 "ocr/models/ch_PP-OCRv4_det_infer.onnx": "99ca4e01884f8cfabe76acfd777d8cea",
 "ocr/models/en_PP-OCRv5_mobile_rec.onnx": "388fe16ae81e9adc116c23796ca6c49e",
@@ -55,7 +55,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "2a68139c44b9661bccd07a4810f89bbd
 "pdfjs/pdf.worker.min.js": "472649be978ae3c9e0d522792943387e",
 "sqflite_sw.js": "aac413f2e0c3b07b416d0ee8e4aa0c36",
 "sqlite3.wasm": "2e9fc1ccbb9d15199fccf405b0ceee53",
-"version.json": "d59366732326bbd1a4234475cb977f80"};
+"version.json": "ff586c2d0f6c65e05d38e0d6935a3174"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
