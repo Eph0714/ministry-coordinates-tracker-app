@@ -553,8 +553,9 @@
           pos += t.length + 1;
         });
       });
-      // The size of the image the word boxes are measured in (the live camera places them on the screen with it).
-      return { text: mctTextFromWords(words), words: words, w: res.w, h: res.h };
+      // The size of the image the word boxes are measured in (the live camera places them on the screen with it), and
+      // how far it was turned (clockwise) to make a sideways or upside-down page upright.
+      return { text: mctTextFromWords(words), words: words, w: res.w, h: res.h, rot: res.rot || 0 };
     }
 
     // Digital zoom of the Capture Coordinates camera (when the camera itself cannot zoom): the centre of the picture
@@ -610,6 +611,28 @@
         c.toBlob(function (b) { b ? resolve(b) : reject(new Error('Could not crop the picture')); }, 'image/jpeg', 0.92);
       });
       return URL.createObjectURL(blob);
+    };
+
+    // The Capture Coordinates camera in a browser: continuous autofocus, exposure and white balance when the camera
+    // offers them (Chrome on Android does; Safari decides by itself). A camera without them is left as it is.
+    window.mctCameraTune = async function () {
+      var found = [];
+      (function walk(root) {
+        root.querySelectorAll('video').forEach(function (v) { found.push(v); });
+        root.querySelectorAll('*').forEach(function (el) { if (el.shadowRoot) walk(el.shadowRoot); });
+      })(document);
+      for (var i = 0; i < found.length; i++) {
+        var s = found[i].srcObject;
+        var track = s && s.getVideoTracks ? s.getVideoTracks()[0] : null;
+        if (!track || !track.getCapabilities) continue;
+        try {
+          var cap = track.getCapabilities(), want = {};
+          if ((cap.focusMode || []).indexOf('continuous') >= 0) want.focusMode = 'continuous';
+          if ((cap.exposureMode || []).indexOf('continuous') >= 0) want.exposureMode = 'continuous';
+          if ((cap.whiteBalanceMode || []).indexOf('continuous') >= 0) want.whiteBalanceMode = 'continuous';
+          if (Object.keys(want).length) await track.applyConstraints({ advanced: [want] });
+        } catch (e) { /* not this camera */ }
+      }
     };
 
     // The width / height of a picture (to place the camera's guides on it).
